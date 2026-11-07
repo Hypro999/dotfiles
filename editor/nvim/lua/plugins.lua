@@ -43,7 +43,7 @@ require("lazy").setup {
                         -- Default parsers included with the nvim installation:
                         "c", "lua", "markdown_inline", "markdown", "query", "vim", "vimdoc",
                         -- Serialization formats, config languages, markup languages, etc.:
-                        "csv", "json", "jsonc", "yaml", "xml", "toml", "gomod", "ini", "proto", "smithy",
+                        "csv", "json", "jsonc", "yaml", "xml", "toml", "gomod", "ini", "proto",
                         -- Backend programming languages:
                         "rust", "go", "java", "python", "haskell",
                         -- Frontend languages:
