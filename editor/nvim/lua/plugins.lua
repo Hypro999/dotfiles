@@ -51,7 +51,7 @@ require("lazy").setup {
                         -- Git:
                         "git_config", "git_rebase", "gitcommit", "gitignore",
                         -- Misc:
-                        "bash", "kotlin"
+                        "bash", "groovy", "kotlin"
                     },
                     auto_install = true,
                     highlight = { enable = true },
