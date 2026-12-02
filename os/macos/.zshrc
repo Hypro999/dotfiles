@@ -1,5 +1,6 @@
-export PATH=$PATH:~/.local/bin
 export EDITOR=/opt/homebrew/bin/nvim
+export PATH=$PATH:~/.local/bin
+export PROMPT="%~ %# "
 
 # Stop zsh from eating up the space before the pipe operator after using tab to autocomplete.
 export ZLE_REMOVE_SUFFIX_CHARS=""
@@ -13,20 +14,19 @@ compinit
 source <(fzf --zsh)
 bindkey "ç" fzf-cd-widget
 
-# JVM
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/liberica-jdk-21.jdk/Contents/Home
-export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/graalvm-21.jdk/Contents/Home
-export SCALA_HOME=/opt/homebrew/opt/scala/idea
-
-# Python
-export WORKON_HOME=$HOME/.virtualenvs
-source /Library/Frameworks/Python.framework/Versions/3.12/bin/virtualenvwrapper.sh
+# Rust
+source $HOME/.cargo/env
 
 # Go
 export GOPATH=~/.local/go
 
-# Node
-export NODE_PATH=$(npm root --quiet -g)
+# JVM
+export JAVA_HOME=$(/usr/libexec/java_home)
+export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/graalvm-25.jdk/Contents/Home
+export SCALA_HOME=/opt/homebrew/opt/scala/idea
+
+# Python
+export PATH=$(brew --prefix python)/libexec/bin:$PATH
 
 # Haskell
 export PATH="$HOME/.cabal/bin:$HOME/.ghcup/bin:$PATH"
@@ -39,8 +39,8 @@ alias now="python -c 'import time; print(int(time.time_ns() / 10e6))'"
 
 # git reset
 #
-# switch to the specified branch, pull it, then delete
-# the branch you were previously on.
+# switch to the specified branch, pull it, then
+# delete the branch you were previously on.
 gr() {
     if [ -z "$1" ]; then
         echo "Usage: gc <branch-to-switch-to>"
